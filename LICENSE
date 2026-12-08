@@ -16,13 +16,14 @@ Everything in this repository, taken together and in every part:
   - the paper, in source and in built form, including every figure, table,
     caption and quoted passage;
   - the notation, the construction and the system they describe;
-  - all source code, including the implementation in C, the harness, the
-    checks, the gate and every script;
+  - all source code, including the Lean 4 formalization, the checks, the
+    gate and every script;
   - all measured output, recorded runs and data files;
   - all notes, indexes, records and correspondence held here.
 
-The system, its notation and its results are the author's own work. No part
-of it was derived from, or contributed to by, any other person or party.
+The system, its notation, its construction and its results are the author's
+own work. No part of the system, its notation or its construction was derived
+from, or contributed to by, any other person or party.
 
 ==========================================================================
 2. WHAT IS NOT PERMITTED WITHOUT PRIOR WRITTEN PERMISSION
@@ -53,7 +54,7 @@ discussion, provided that:
   (d) the title and edition of this work are given;
   (e) nothing in the quotation is presented as the quoter's own.
 
-Reading this work, and checking it, are of course permitted and are invited.
+Reading this work, and checking it, are permitted and are invited.
 Verification is not reproduction.
 
 ==========================================================================

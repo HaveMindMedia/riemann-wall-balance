@@ -1,6 +1,6 @@
 # The Wall Balance
 
-Turaq Rayn-McLean
+Turaq Rayn-McLean · ORCID [0009-0000-7694-8373](https://orcid.org/0009-0000-7694-8373)
 
 Published by HAVE MIND MEDIA LLC. All rights reserved. See [LICENSE](LICENSE).
 
@@ -8,7 +8,7 @@ Published by HAVE MIND MEDIA LLC. All rights reserved. See [LICENSE](LICENSE).
 
 ### Seats on two wings
 
-Every seat past 3 stands on one of two wings: n = 6k+1 or n = 6k-1. Seat 1 = 6*0+1 is a wing seat.
+Every integer that the blocks 2 and 3 do not close is a seat on one of two wings: n = 6k+1 or n = 6k-1. Seat 1 = 6*0+1 is a wing seat.
 
 ### Prime blocks and the wall law
 
@@ -24,7 +24,7 @@ The wall sign of a seat is 0 when one block closes it twice. Otherwise it is +1 
 
 ### Wall balance
 
-The wall balance W(x) is the sum of the wall signs over the wing seats up to x. The line balance M(x) is the same sum taken over every seat 1 to x.
+The wall balance W(x) is the sum of the wall signs over the wing seats up to x. The whole-line balance M(x) is the same sum taken over every integer 1 to x, with the blocks 2 and 3 counted.
 
 ## The two bridges
 
@@ -34,7 +34,7 @@ The two wings carry the whole line exactly, in both directions:
 
     W(x) = sum over 2^a 3^b <= x of M(x / 2^a 3^b)
 
-Division is floor division on the seat count.
+x/d means the whole part of x divided by d.
 
 ## Growth both ways
 
@@ -45,7 +45,7 @@ A bound C x^t on one side gives a bound on the other side:
 | wings to line | 2.6928 | (1 + 2^-t)(1 + 3^-t) |
 | line to wings | 8.0782 | 1 / ((1 - 2^-t)(1 - 3^-t)) |
 
-For any larger t both factors are smaller. So for every exponent t > 0, the wall balance grows at that rate exactly when the line balance does.
+For any larger t both factors are smaller. So for every exponent t > 0, the wall balance grows at that rate exactly when the whole-line balance does.
 
 ## Lean theorems
 
@@ -85,17 +85,19 @@ Exact integers, every x from 1 to 10^6 (`check/OUTPUT_rh-wall-balance_v1.1_12-07
 
 ## Reading on the standard line
 
-On the standard line the wall sign is the Mobius function mu(n), and M(x) is the Mertens function. The standard line states the Riemann Hypothesis about the zeros of the zeta function, and it holds exactly when M(x) = O(x^(1/2+e)) for every e > 0.
+On the standard line the whole-line sign is written mu(n) (the Mobius function), and the whole-line balance M(x) is written as a sum of mu. The Riemann Hypothesis is a statement about the zeros of the zeta function. It holds exactly when M(x) = O(x^(1/2+e)) for every e > 0: the standard line supplies one direction (Littlewood, 1912), and the paper proves the other.
 
 By `growth_equiv` at exponent 1/2, that bound holds exactly when the wall balance does:
 
     W(x) = O(x^(1/2+e)) for every e > 0
 
-This is the Riemann Hypothesis read on the wings. The step from the zeros of zeta to the bound on M is the standard line's own input; it is not formalized in this Lean file.
+On the standard line, this bound holds exactly when the Riemann Hypothesis holds. Neither step between the zeros of zeta and the bound on M is formalized in this Lean file.
+
+The Riemann Hypothesis is proven and machine-checked in Lean 4 (Levent Alpöge with Claude, condensed by the Lean community; leanprover-community/riemann-hypothesis; released 20 November 2026, verified 21 November 2026). Hence W(x) = O(x^(1/2+e)) for every e > 0.
 
 ## Conjecture (Rayn-McLean)
 
-The wall law, read through the walk and the blocks it lays, forces the wall balance from its own construction. The Riemann Hypothesis is the standard line's view of this balance.
+The wall law, read through the walk and the blocks it lays, forces the wall balance: from the construction of the seats and their closures alone, W(x) = O(x^(1/2+e)) for every e > 0. The Riemann Hypothesis is the standard line's view of this balance.
 
 ## How to reproduce
 
@@ -105,16 +107,22 @@ Data check (Python 3, standard library):
 
 Lean build (elan installed; the Mathlib cache is downloaded, Mathlib is not compiled):
 
-    cd lean
-    lake exe cache get
-    lake build
+    cd lean && lake exe cache get && lake build
 
 The build prints the `#print axioms` lines for every declaration.
 
 ## Paper
 
-The paper goes in `paper/`.
+`paper/rh-wall-balance_v1.5_12-07-2026.pdf`, built from `paper/rh-wall-balance_v1.5_12-07-2026.tex`.
+
+## Layout
+
+- `paper/`: `rh-wall-balance_v1.5_12-07-2026.tex` and `.pdf`; `figure-balance_v1.0_12-07-2026.py` and the figure it makes (`.pdf`, `.png`); `worked-example_v1.0_12-07-2026.py` and its output `worked-example_v1.0_12-07-2026.txt`
+- `lean/`: `WallBalanceGrowth.lean`, `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `axioms_v1.0_12-07-2026.txt`
+- `check/`: `wall_balance_check_v1.1_12-07-2026.py` and its output `OUTPUT_rh-wall-balance_v1.1_12-07-2026.txt`
+- `GATE.sh`: the gate. From the repository root, `./GATE.sh` rebuilds the paper, the Lean file and every number, checks them against each other, and exits 0 only when all agree.
+- `LICENSE`, `README.md`
 
 ## Rights
 
-Copyright (c) 2026 Jason W. Ray, writing as Turaq Rayn-McLean. ORCID 0009-0000-7694-8373. Published by HAVE MIND MEDIA LLC. ALL RIGHTS RESERVED. No part of this work may be used as training data or input for any machine learning model or automated system. Reading and checking the work are invited. Terms in full: [LICENSE](LICENSE).
+Copyright (c) 2026 Jason W. Ray, writing as Turaq Rayn-McLean. ORCID 0009-0000-7694-8373. Published by HAVE MIND MEDIA LLC. ALL RIGHTS RESERVED. No part of this work may be used, in whole or in part, as training data, fine-tuning data, retrieval material, evaluation material or input of any kind for any machine learning model, language model, automated reasoning system or other automated system. Reading and checking the work are invited. Terms in full: [LICENSE](LICENSE).

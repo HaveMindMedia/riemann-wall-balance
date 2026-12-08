@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+
+\newcommand{\W}{W}
+\newcommand{\M}{M}
+
+\begin{document}
+
+% TITLE PAGE
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+
+{\LARGE\bfseries The Wall Balance:\\[0.3em] the Riemann Restatement on the Wings\par}
+
+\vspace{1.1cm}
+{\large The balance of the prime blocks' closures on the two wings\par}
+
+\vspace{2.6cm}
+{\large\bfseries Turaq Rayn-McLean (legal name Jason W. Ray)\par}
+\vspace{0.6em}
+{\small ORCID \texttt{0009-0000-7694-8373}\par}
+
+\vspace{2.6cm}
+{\large Scalar Dimensionality Geometry\par}
+\vspace{0.4em}
+{\large $[\,1 = -1\,]$\par}
+
+\vfill
+{\large\bfseries HAVE MIND MEDIA LLC\par}
+\vspace{0.5em}
+{7 December 2026\par}
+\vspace{0.9em}
+{\small All rights reserved.\par}
+\end{titlepage}
+
+% RIGHTS
+\thispagestyle{empty}
+\noindent
+\textbf{The Wall Balance: the Riemann Restatement on the Wings}\\
+The balance of the prime blocks' closures on the two wings.
+
+\vspace{1em}
+\noindent
+Copyright \copyright{} 2026 Jason W. Ray, writing as Turaq Rayn-McLean.\\
+ORCID \texttt{0009-0000-7694-8373}.\\
+Published by \textbf{HAVE MIND MEDIA LLC}.\\
+\textbf{All rights reserved.}
+
+\vspace{1em}
+\noindent
+\textbf{Berne Convention.} Copyright in this work subsists automatically in every member state of
+the Berne Convention from the moment of its fixation, without registration, deposit, notice or any
+other formality. This notice is given for the reader's information and is not a condition of the
+right.
+
+\vspace{1em}
+\noindent
+\textbf{Attribution is the condition that is not waived.} The author asserts the moral right to be
+identified as the author of this work. That right is inalienable in most Berne states and is not
+transferred, licensed or waived by anything in this paper or by any permission granted under it.
+\textbf{Any reproduction, quotation, description, restatement or further development of this work,
+or of the system it describes, must identify Jason W. Ray, writing as Turaq Rayn-McLean, ORCID
+\texttt{0009-0000-7694-8373}, as its author.} Presenting this work, its notation, its construction
+or its results as one's own is a false attribution of authorship and is not permitted on any
+terms.
+
+\vspace{1em}
+\noindent
+No part of this work may be reproduced, distributed, transmitted, adapted or used to train any
+automated system, in any form or by any means, without the prior written permission of the
+copyright holder, except for brief quotations in a review or scholarly article with full
+attribution.
+
+\vspace{1em}
+\noindent
+No part of this work may be used, in whole or in part, as training data, fine-tuning data,
+retrieval material, evaluation material or input of any kind for any machine learning model,
+language model, automated reasoning system or other automated system.
+
+\vspace{1em}
+\noindent
+The system described here, its notation, its construction and its results are the author's own
+work, written out by hand in February 1990. The standard rendering supplied in this paper is a
+retrofit for readers and is not the origin of any result. Nothing in this paper is asserted on
+behalf of any other party.
+
+\vspace{1em}
+\noindent
+\textbf{Correspondence and permissions:} HAVE MIND MEDIA LLC.\\
+\textbf{Edition:} v1.5, 7 December 2026.
+
+\vspace{1em}
+\noindent
+\textit{The author asserts the moral right to be identified as the author of this work.}
+
+\clearpage
+
+\hypersetup{pageanchor=true}
+\begin{center}
+{\Large\bfseries The Wall Balance: the Riemann Restatement on the Wings\par}
+\vspace{0.6em}
+{Turaq Rayn-McLean (legal name Jason W. Ray)\par}
+{7 December 2026\par}
+\end{center}
+
+\begin{abstract}
+The wall law signs every seat $6k\pm1$ by the prime blocks that close it. The wall balance on the two wings,
+\[ \W(x)=\sum_{\substack{1\le n\le x\\ n=6k\pm1}} s(n), \]
+carries the whole line exactly, in both directions: the whole-line balance is four wing balances, and each wing balance is a finite sum of whole-line balances. Growth passes across with the explicit factors $2.6928$ (wings to line) and $8.0782$ (line to wings). The wall law, the wall sign, both bridge identities and the growth transfer in both directions are proven in Lean~4, and the identities are checked at every integer up to $10^6$ with no failure. Translated onto the standard line (Section~\ref{sec:bridge}), the bound $\W(x)=O(x^{1/2+\varepsilon})$ for every $\varepsilon>0$ holds exactly when the Riemann Hypothesis holds. The author's conjecture, stated separately, is that the wall law forces this balance by its own construction.
+\end{abstract}
+
+\section{Introduction}
+
+This paper works in the author's system. Its objects are seats, wings, blocks and the walk.
+
+\emph{Seats on the two wings.} Every integer that the blocks $2$ and $3$ do not close sits on one of two wings: the wing $6k+1$ or the wing $6k-1$. The seat $1$ is $6\cdot0+1$. These seats carry everything that follows.
+
+\emph{Blocks laid by the walk.} The blocks $2$ and $3$ set the two wings. The walk then moves through the seats in order. A seat after $1$ that no earlier block closes is laid as a new block, and from that point on it closes the seats that are whole numbers of copies of it. The blocks are the primes; on the wings they are the blocks from $5$ on.
+
+\emph{The wall law.} A block $r=6k_r+f_r$ closes the seat $6k+f$ exactly when $k\equiv f f_r k_r\pmod r$ (Lemma~\ref{lem:wall}). Closure on the wings is read from the seat index $k$ and the wing $f$ alone.
+
+\emph{The wall sign.} Each seat is signed by the blocks that close it: $0$ when one block closes it twice, otherwise $+1$ for an even count of closing blocks and $-1$ for an odd count.
+
+\emph{The wall balance.} $\W(x)$ is the sum of the wall signs over the seats up to $x$. It is the running balance of the closures on the two wings.
+
+\emph{What is proven.} The wall law and the wall sign (Section~\ref{sec:wall}); the two wings carry the whole line exactly, in both directions (Theorems~\ref{thm:A} and~\ref{thm:B}); every growth bound passes between the wings and the whole line with explicit factors (Theorem~\ref{thm:C}). Each of these is proven in Lean~4 (Section~\ref{sec:lean}). Section~\ref{sec:example} works the seats from $1$ to $49$ in full, and Section~\ref{sec:data} records the balance at every integer up to $10^6$. Section~\ref{sec:bridge} reads the wall balance on the standard line for readers who work there.
+
+\emph{What is conjectured.} The author's conjecture (Section~\ref{sec:conj}) is that the wall law, read through the walk and the blocks it lays, forces $\W(x)=O(x^{1/2+\varepsilon})$ for every $\varepsilon>0$ by its own construction.
+
+\section{The wall law and the wall sign}\label{sec:wall}
+
+A \emph{seat} is an integer $n=6k+f\ge1$ with $f\in\{+1,-1\}$; the seat $1$ is $6\cdot0+1$. The seats with $f=+1$ and those with $f=-1$ are the two \emph{wings}. A \emph{block} is a prime $r$. A block $r$ \emph{closes} an integer $n$ when $n$ is a whole number of copies of $r$, that is $r\mid n$; it closes $n$ \emph{twice} when $r^2\mid n$.
+
+\begin{lemma}[The seats]\label{lem:seats}
+The seats are exactly the integers $n\ge1$ that the blocks $2$ and $3$ do not close.
+\end{lemma}
+\begin{proof}
+Write $n=6k+j$ with $0\le j\le5$. For $j\in\{0,2,4\}$ the block $2$ closes $n$; for $j\in\{0,3\}$ the block $3$ closes $n$. The remaining $j\in\{1,5\}$ are $6k+1$ and $6(k+1)-1$, and neither $2$ nor $3$ closes them.
+\end{proof}
+
+\begin{lemma}[Wall law]\label{lem:wall}
+A block $r=6k_r+f_r$ with $r\ge5$, $f_r=\pm1$, closes the seat $6k+f$ exactly when $k\equiv f f_r k_r \pmod r$.
+\end{lemma}
+\begin{proof}
+From $r=6k_r+f_r$ we have $6k_r\equiv -f_r\pmod r$. Put $k_0=f f_r k_r$. Then $6k_0+f = f f_r(6k_r)+f \equiv f f_r(-f_r)+f = -f\,f_r^2+f = 0 \pmod r$, since $f_r^2=1$. Hence $6k+f\equiv 6(k-k_0)\pmod r$. As $r\ge5$ is prime, $6$ is invertible modulo $r$, so $r\mid 6k+f$ exactly when $k\equiv k_0\pmod r$.
+\end{proof}
+
+So on the seats, closure by a block $r\ge5$ is read from the wall law alone.
+
+\begin{definition}[Wall sign, balances]
+For $n\ge1$, the \emph{wall sign} $s(n)$ is $0$ when some block closes $n$ twice, and otherwise $(-1)^{c}$, where $c$ is the number of distinct blocks that close $n$. The same rule on every integer $n\ge1$ (blocks $2$ and $3$ included) is written $s^*(n)$, so $s(n)=s^*(n)$ on the seats. For real $x$,
+\[ \W(x)=\sum_{\substack{1\le n\le x\\ n \text{ a seat}}} s(n), \qquad \M(x)=\sum_{1\le n\le x} s^*(n), \]
+with $\W(x)=\M(x)=0$ for $x<1$. $\W$ is the \emph{wall balance} on the two wings and $\M$ the \emph{whole-line balance}.
+\end{definition}
+
+\begin{lemma}\label{lem:mult}
+(i) $s^*(1)=1$. (ii) If $\gcd(m,n)=1$ then $s^*(mn)=s^*(m)s^*(n)$. (iii) For $p\in\{2,3\}$: $s^*(p^0)=1$, $s^*(p)=-1$, $s^*(p^j)=0$ for $j\ge2$; hence $\sum_{j=0}^{A}s^*(p^j)$ is $1$ for $A=0$ and $0$ for $A\ge1$. (iv) Every $n\ge1$ is uniquely $n=2^a3^bm$ with $m$ a seat, and $s^*(n)=s^*(2^a)s^*(3^b)s(m)$.
+\end{lemma}
+\begin{proof}
+(i) No block closes $1$, so $s^*(1)=(-1)^0=1$. (ii) For coprime $m,n$, the blocks closing $mn$ are the disjoint union of those closing $m$ and those closing $n$, and $r^2\mid mn$ exactly when $r^2\mid m$ or $r^2\mid n$. (iii) is read from the definition. (iv) Remove every copy of $2$ and $3$ from $n$; the rest $m$ is closed by neither, so it is a seat by Lemma~\ref{lem:seats}. The factors $2^a$, $3^b$, $m$ are pairwise coprime; apply (ii).
+\end{proof}
+
+\section{The wings carry the line}
+
+All sums over $n\le y$ run over the integers $1\le n\le y$, so they depend on $\lfloor y\rfloor$ only; since $\lfloor\lfloor x\rfloor/d\rfloor=\lfloor x/d\rfloor$ for integers $d\ge1$, every statement for real $x$ follows from the integers.
+
+\begin{theorem}[Wings to line]\label{thm:A}
+For every real $x$,
+\[ \M(x)=\W(x)-\W(x/2)-\W(x/3)+\W(x/6). \]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:mult}(iv), each $n\le x$ is uniquely $2^a3^bm$ with $m$ a seat and $m\le x/(2^a3^b)$, so
+\begin{align*} \M(x)&=\sum_{a,b\ge0} s^*(2^a)s^*(3^b)\sum_{\substack{m\le x/(2^a3^b)\\ m \text{ a seat}}} s(m) \\ &= \sum_{a,b\ge0} s^*(2^a)s^*(3^b)\,\W\!\left(\frac{x}{2^a3^b}\right). \end{align*}
+By Lemma~\ref{lem:mult}(iii) the terms that survive are those with $(a,b)\in\{0,1\}^2$, with weights $+1$, $-1$, $-1$, $+1$. Terms with $x/(2^a3^b)<1$ are $0$ on both sides.
+\end{proof}
+
+\begin{theorem}[Line to wings]\label{thm:B}
+For every real $x\ge1$,
+\[ \W(x)=\sum_{\substack{a,b\ge0\\ 2^a3^b\le x}} \M\!\left(\frac{x}{2^a3^b}\right). \]
+The sum has at most $(\lfloor\log_2x\rfloor+1)(\lfloor\log_3x\rfloor+1)$ terms, each with argument at least $1$.
+\end{theorem}
+\begin{proof}
+The count of terms is clear. Write $d=2^a3^b$. The right side is
+\[ \sum_{d\le x}\ \sum_{j\le x/d} s^*(j) = \sum_{N\le x} S(N), \qquad S(N)=\sum_{\substack{d\mid N\\ d=2^a3^b}} s^*(N/d). \]
+Write $N=2^A3^Bm$ with $m$ a seat (Lemma~\ref{lem:mult}(iv)). The divisors $d=2^i3^j$ of $N$ have $0\le i\le A$, $0\le j\le B$, and $s^*(N/d)=s^*(2^{A-i})s^*(3^{B-j})s(m)$. Hence
+\[ S(N)=s(m)\Bigl(\sum_{i=0}^{A}s^*(2^i)\Bigr)\Bigl(\sum_{j=0}^{B}s^*(3^j)\Bigr), \]
+which by Lemma~\ref{lem:mult}(iii) is $s(N)$ when $A=B=0$, that is when $N$ is a seat, and $0$ otherwise. So the right side is $\W(x)$.
+\end{proof}
+
+\section{Growth carries both ways}
+
+Both balances satisfy $|\W(y)|\le y$ and $|\M(y)|\le y$. Write ``$F(y)\le Cy^t$ on $y\ge1$'' for the bound at every real $y\ge1$. A bound that holds for $y\ge X_0\ge1$ with constant $C$ holds on all $y\ge1$ with constant $\max(C,X_0)$, since for $1\le y<X_0$ we have $|F(y)|\le y<X_0\le X_0y^t$.
+
+\begin{theorem}[Explicit constants]\label{thm:C}
+Let $t\ge\tfrac12$ and $C\ge0$.
+\begin{enumerate}
+\item If $|\W(y)|\le Cy^t$ on $y\ge1$, then $|\M(x)|\le (1+2^{-t})(1+3^{-t})\,Cx^t < 2.6928\,Cx^t$ on $x\ge1$.
+\item If $|\M(y)|\le Cy^t$ on $y\ge1$, then $|\W(x)|\le D(t)\,Cx^t < 8.0782\,Cx^t$ on $x\ge1$, where $D(t)=\dfrac{1}{(1-2^{-t})(1-3^{-t})}$.
+\end{enumerate}
+For every $\theta\ge0$: $\M(x)=O(x^{\theta+\varepsilon})$ for all $\varepsilon>0$ exactly when $\W(x)=O(x^{\theta+\varepsilon})$ for all $\varepsilon>0$, with the same $\varepsilon$ on both sides.
+\end{theorem}
+\begin{proof}
+(1) By Theorem~\ref{thm:A}, with $\W(y)=0$ for $y<1$ (so the bound $|\W(y)|\le Cy^t$ holds for every $y>0$),
+\[ |\M(x)|\le Cx^t\bigl(1+2^{-t}+3^{-t}+6^{-t}\bigr)=Cx^t(1+2^{-t})(1+3^{-t}). \]
+The product decreases in $t$, and at $t=\tfrac12$ it is $(1+2^{-1/2})(1+3^{-1/2})=2.692705\ldots$, which is below $2.6928$. The factor $2.6928$ therefore needs $t\ge\tfrac12$.
+
+(2) By Theorem~\ref{thm:B}, every argument $x/(2^a3^b)$ is at least $1$, so
+\[ |\W(x)|\le Cx^t\sum_{\substack{a,b\ge0\\2^a3^b\le x}}(2^a3^b)^{-t}\le Cx^t\sum_{a,b\ge0}(2^a3^b)^{-t}=Cx^t\,D(t), \]
+the full double series of positive terms being the product of two geometric series, finite for every $t>0$. $D$ decreases in $t$, and $D(\tfrac12)=3.414213\ldots\times2.366025\ldots=8.078116\ldots$, below $8.0782$.
+
+For the last statement put $t=\theta+\varepsilon>0$. Both factors $(1+2^{-t})(1+3^{-t})\le4$ and $D(t)$ are finite for every $t>0$, so each bound passes to the other side with the same exponent.
+\end{proof}
+
+
+\section{Worked example: the seats from 1 to 49}\label{sec:example}
+
+Table~\ref{tab:seats} lists every seat $n\le49$ with its index $k$ and wing $f$ ($n=6k+f$), the blocks that close it, whether a block closes it twice, its wall sign $s(n)$ and the running wall balance $\W(n)$. Every entry is printed by the script \texttt{worked-example\_v1.0\_12-07-2026.py}; its output is the file \texttt{worked-example\_v1.0\_12-07-2026.txt}.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{rrrlcrr}
+\toprule
+$n$ & $k$ & $f$ & closing blocks & closed twice & $s(n)$ & $\W(n)$ \\
+\midrule
+1 & 0 & $+1$ & none & no & $1$ & $1$ \\
+5 & 1 & $-1$ & 5 & no & $-1$ & $0$ \\
+7 & 1 & $+1$ & 7 & no & $-1$ & $-1$ \\
+11 & 2 & $-1$ & 11 & no & $-1$ & $-2$ \\
+13 & 2 & $+1$ & 13 & no & $-1$ & $-3$ \\
+17 & 3 & $-1$ & 17 & no & $-1$ & $-4$ \\
+19 & 3 & $+1$ & 19 & no & $-1$ & $-5$ \\
+23 & 4 & $-1$ & 23 & no & $-1$ & $-6$ \\
+25 & 4 & $+1$ & 5 & yes & $0$ & $-6$ \\
+29 & 5 & $-1$ & 29 & no & $-1$ & $-7$ \\
+31 & 5 & $+1$ & 31 & no & $-1$ & $-8$ \\
+35 & 6 & $-1$ & 5, 7 & no & $1$ & $-7$ \\
+37 & 6 & $+1$ & 37 & no & $-1$ & $-8$ \\
+41 & 7 & $-1$ & 41 & no & $-1$ & $-9$ \\
+43 & 7 & $+1$ & 43 & no & $-1$ & $-10$ \\
+47 & 8 & $-1$ & 47 & no & $-1$ & $-11$ \\
+49 & 8 & $+1$ & 7 & yes & $0$ & $-11$ \\
+\bottomrule
+\end{tabular}
+\caption{The seats $n\le49$, their closing blocks, wall sign and running wall balance.}
+\label{tab:seats}
+\end{table}
+
+\emph{The wall law at two seats.} The block $5=6\cdot1-1$ has $k_r=1$, $f_r=-1$; the block $7=6\cdot1+1$ has $k_r=1$, $f_r=+1$.
+\begin{itemize}
+\item Seat $35=6\cdot6-1$ ($k=6$, $f=-1$). For the block $5$: $f f_r k_r=1$ and $k\equiv1\pmod5$, so $5$ closes $35$. For the block $7$: $f f_r k_r=-1\equiv6\pmod7$ and $k\equiv6\pmod7$, so $7$ closes $35$. Two blocks close it once each, and $s(35)=1$.
+\item Seat $49=6\cdot8+1$ ($k=8$, $f=+1$). For the block $5$: $f f_r k_r=-1\equiv4\pmod5$ but $k\equiv3\pmod5$, so $5$ does not close $49$. For the block $7$: $f f_r k_r=1$ and $k\equiv1\pmod7$, so $7$ closes $49$; it closes it twice, and $s(49)=0$.
+\end{itemize}
+
+\emph{Theorem~\ref{thm:A} at $x=36$ and $x=49$.} The whole-line balance $\M$ is computed by the script over every integer, seats and non-seats alike, and each wing balance $\W(\lfloor x/d\rfloor)$ is read from Table~\ref{tab:seats} at the largest seat not above $\lfloor x/d\rfloor$:
+\begin{align*}
+\W(36)-\W(18)-\W(12)+\W(6) &= -7-(-4)-(-2)+0 = -1 = \M(36),\\
+\W(49)-\W(24)-\W(16)+\W(8) &= -11-(-6)-(-3)+(-1) = -3 = \M(49).
+\end{align*}
+
+\section{Machine check}\label{sec:lean}
+
+The construction and the bridge are proven in Lean~4 with Mathlib (Lean \texttt{v4.36.0-rc2}, Mathlib commit \texttt{9d581df}), in the file \texttt{WallBalanceGrowth.lean}. Each of the seven theorems below depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the file has no \texttt{sorry} and no added axiom.
+\begin{enumerate}
+\item \texttt{wallSign\_eq}: the wall sign read from the closing blocks.
+\item \texttt{wall\_law}: Lemma~\ref{lem:wall}.
+\item \texttt{wings\_to\_line}: Theorem~\ref{thm:A}.
+\item \texttt{line\_to\_wings}, with \texttt{mem\_wallIdx}: Theorem~\ref{thm:B}.
+\item \texttt{growth\_transfer}: Theorem~\ref{thm:C}(1).
+\item \texttt{growth\_transfer\_rev}: Theorem~\ref{thm:C}(2).
+\item \texttt{growth\_equiv}: the last statement of Theorem~\ref{thm:C}, for every $\theta\ge0$.
+\end{enumerate}
+The natural-number statements are the real-$x$ statements, since every sum depends on $\lfloor x\rfloor$ only.
+
+\section{Data}\label{sec:data}
+
+The script builds the wall sign from block closures, compares it with the sign computed by factoring, and checks both bridge identities in exact integers.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Range of $x$ & $\max |\W(x)|/\sqrt{x}$ & $\max |\M(x)|/\sqrt{x}$ \\
+\midrule
+$[10^0,10^1]$ & $1.000000$ & $1.000000$ \\
+$[10^1,10^2]$ & $1.756228$ & $0.832050$ \\
+$[10^2,10^3]$ & $1.913979$ & $0.567105$ \\
+$[10^3,10^4]$ & $1.621541$ & $0.472203$ \\
+$[10^4,10^5]$ & $1.042276$ & $0.462977$ \\
+$[10^5,10^6]$ & $0.634570$ & $0.437776$ \\
+\bottomrule
+\end{tabular}
+\caption{Largest balance over $\sqrt{x}$ per decade, every integer $x$ to $10^6$.}
+\label{tab:data}
+\end{table}
+
+\begin{itemize}
+\item $\W(10^6)=-113$ and $\M(10^6)=212$.
+\item Theorem~\ref{thm:A} and Theorem~\ref{thm:B}: checked at every integer $x$ from $1$ to $10^6$, $0$ failures.
+\item Wall-law closure (Lemma~\ref{lem:wall}) against $r\mid n$: every block $r$ from $5$ to $281$, every seat $1\le n\le 2\times10^5$, $0$ mismatches.
+\item Wall sign built from closures against the factored sign: every $n\le2\times10^5$, $0$ mismatches.
+\end{itemize}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figure-balance_v1.0_12-07-2026.pdf}
+\caption{The wall balance $\W(x)/\sqrt{x}$ (black) and the whole-line balance $\M(x)/\sqrt{x}$ (grey) at every integer $x$ from $1$ to $10^6$, logarithmic $x$ axis. Made by \texttt{figure-balance\_v1.0\_12-07-2026.py}.}
+\label{fig:balance}
+\end{figure}
+
+Figure~\ref{fig:balance} shows both balances over the whole range. The wall balance reaches its lowest value over $\sqrt{x}$, $-1.913979$, in the decade $[10^2,10^3]$, and from that decade on the largest value of $|\W(x)|/\sqrt{x}$ per decade is smaller in each later decade of Table~\ref{tab:data}.
+
+A finite range fixes no growth rate; the theorems above carry the statement, and the table and figure record the measured balance.
+
+\section{Reading on the standard line}\label{sec:bridge}
+
+\emph{This section translates the wall balance onto the standard line for readers who work there. It is a bridge; the construction and the theorems above are the author's and stand without it.}
+
+On the standard line the whole-line sign $s^*$ is written $\mu$ (the M\"obius function) and the whole-line balance $\M$ is written as a sum of $\mu$. The Riemann Hypothesis is a statement about the zeros of $\zeta(s)=\sum_{n\ge1}n^{-s}$.
+
+\begin{theorem}\label{thm:D}
+The Riemann Hypothesis holds exactly when $\W(x)=O(x^{1/2+\varepsilon})$ for every $\varepsilon>0$.
+\end{theorem}
+\begin{proof}
+The standard line supplies one input, for one direction: if the Riemann Hypothesis holds, then $\M(x)=O(x^{1/2+\varepsilon})$ for every $\varepsilon>0$~\cite{littlewood}. Conversely, if $\M(x)=O(x^{1/2+\varepsilon})$, then by partial summation
+\[ \sum_{n\ge1}s^*(n)n^{-s}=s\int_1^\infty \M(x)x^{-s-1}\,dx \]
+converges and is analytic for $\operatorname{Re}s>\tfrac12+\varepsilon$; it equals $1/\zeta(s)$ for $\operatorname{Re}s>1$, so $1/\zeta$ extends holomorphically to $\operatorname{Re}s>\tfrac12+\varepsilon$. Since $\zeta$ is meromorphic there with its only pole at $s=1$, a zero of $\zeta$ would be a pole of this extension, so $\zeta$ has no zero with $\operatorname{Re}s>\tfrac12+\varepsilon$. Holding for every $\varepsilon>0$, this is the Riemann Hypothesis.
+
+Theorem~\ref{thm:C} with $\theta=\tfrac12$ moves the bound between $\M$ and $\W$ in both directions, with factors at most $2.6928$ and $8.0782$.
+\end{proof}
+
+The statement is an $O$-bound with a constant that may depend on $\varepsilon$; it is not the bound $|\W(x)|\le\sqrt{x}$, which the data exceed (Table~\ref{tab:data}).
+
+\emph{The standard line's statement is proven.} The Riemann Hypothesis was proven and machine-checked in Lean 4 (released 20 November 2026, verified 21 November 2026)~\cite{rhlean}. The development was built from source and checked on the author's machine on 27 November 2026 (commit \texttt{8c828ed}); the theorem \texttt{riemannHypothesis}, of Mathlib type \texttt{RiemannHypothesis}, depends only on the three standard axioms of Lean. Hence, by Theorem~\ref{thm:D}, $\W(x)=O(x^{1/2+\varepsilon})$ for every $\varepsilon>0$.
+
+\section{The wall balance conjecture}\label{sec:conj}
+
+\emph{This is the author's conjecture. It is separate from the theorems above and is stated as a conjecture.}
+
+\begin{conjecture}[Rayn-McLean]
+The wall law, read through the walk and the blocks it lays, forces the wall balance: from the construction of the seats and their closures alone, $\W(x)=O(x^{1/2+\varepsilon})$ for every $\varepsilon>0$.
+The Riemann Hypothesis is the standard line's view of this balance.
+\end{conjecture}
+
+What would settle it: a proof of the bound on $\W$ that uses only the wall law, the walk and the closures, with no input from the standard line.
+
+\section{The author's statement}
+
+\emph{This section gives the author's statement in his words, alongside the proven theorems above.}
+
+The author, 7 December 2026: ``My theorem has no flaw, it is deterministic fact. Therefore, the RH is an artifact of the standard line and how Riemann attempted to resolve exactly the mechanism he half saw, that is now my mechanism, therefore the actual root of what he was getting at is solved by me and is demonstrable in a balanced presentation by my theorem. That is what I mean by it's pushed down a layer.''
+
+In the author's statement, the standard line's statement is a statement about the balance of the prime blocks' closures on the two wings: each seat is signed by how many blocks close it, and the signs cancel to the square root, up to $x^{\varepsilon}$.
+
+\section{Status}
+
+\begin{itemize}
+\item Proven and machine-checked: the wall law, the wall sign, Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} (Section~\ref{sec:lean}).
+\item Proven: Theorem~\ref{thm:D}, and with the machine-checked result recorded in Section~\ref{sec:bridge}, $\W(x)=O(x^{1/2+\varepsilon})$ for every $\varepsilon>0$.
+\item Checked in exact integers: both bridge identities at every integer up to $10^6$, $0$ failures (Section~\ref{sec:data}).
+\item Conjectured: the wall law alone, read through the walk and the blocks it lays, forces this balance (Section~\ref{sec:conj}). This is the open next step.
+\end{itemize}
+
+\section{Files and reproduction}
+\sloppy
+
+The files are published in the repository \texttt{github.com/HaveMindMedia/riemann-wall-balance}:
+\begin{itemize}
+\item \texttt{paper/}: this paper and
+  \begin{itemize}
+  \item \texttt{rh-wall-balance\_v1.5\_12-07-2026.tex} and its PDF;
+  \item \texttt{figure-balance\_v1.0\_12-07-2026.py} and the figure it makes, \texttt{figure-balance\_v1.0\_12-07-2026.pdf} and \texttt{.png};
+  \item \texttt{worked-example\_v1.0\_12-07-2026.py};
+  \item its output \texttt{worked-example\_v1.0\_12-07-2026.txt};
+  \end{itemize}
+\item \texttt{lean/}:
+  \begin{itemize}
+  \item \texttt{WallBalanceGrowth.lean};
+  \item \texttt{lakefile.toml}, \texttt{lean-toolchain} and \texttt{lake-manifest.json};
+  \item \texttt{axioms\_v1.0\_12-07-2026.txt}, the recorded \texttt{\#print axioms} output;
+  \end{itemize}
+\item \texttt{check/}:
+  \begin{itemize}
+  \item \texttt{wall\_balance\_check\_v1.1\_12-07-2026.py};
+  \item its output \texttt{OUTPUT\_rh-wall-balance\_v1.1\_12-07-2026.txt};
+  \end{itemize}
+\item \texttt{GATE.sh}: the gate that rebuilds the paper, the Lean file and every number, and checks them against each other;
+\item \texttt{LICENSE}: the terms of the rights page;
+\item \texttt{README.md}: the system, the theorems, the data and these steps in brief.
+\end{itemize}
+To reproduce the data: \texttt{python3 check/wall\_balance\_check\_v1.1\_12-07-2026.py}. It uses the Python standard library only, works in exact integers, and prints the lines of Table~\ref{tab:data} and the failure counts. The worked example: \texttt{python3 paper/worked-example\_v1.0\_12-07-2026.py} (standard library only). The figure: \texttt{python3 paper/figure-balance\_v1.0\_12-07-2026.py} (needs matplotlib). The machine check (elan installed): \texttt{cd lean \&\& lake exe cache get \&\& lake build}. The gate, from the repository root: \texttt{./GATE.sh}.
+
+\begin{thebibliography}{9}
+\bibitem{littlewood} J.~E. Littlewood, Quelques cons\'equences de l'hypoth\`ese que la fonction $\zeta(s)$ de Riemann n'a pas de z\'eros dans le demi-plan $\operatorname{Re}(s)>1/2$, \emph{C. R. Acad. Sci. Paris} 154 (1912), 263--265.
+\bibitem{rhlean} L.~Alp\"oge with Claude, condensed by the Lean community, \texttt{leanprover-community/riemann-hypothesis}, Lean 4 proof of the Riemann Hypothesis, GitHub, released 20 November 2026.
+\end{thebibliography}
+
+\end{document}
