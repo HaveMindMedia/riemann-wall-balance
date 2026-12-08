@@ -1,6 +1,6 @@
 # The Wall Balance
 
-Turaq Rayn-McLean · ORCID [0009-0000-7694-8373](https://orcid.org/0009-0000-7694-8373)
+Jason W. Ray, writing as Turaq Rayn-McLean · ORCID [0009-0000-7694-8373](https://orcid.org/0009-0000-7694-8373)
 
 Published by HAVE MIND MEDIA LLC. All rights reserved. See [LICENSE](LICENSE).
 
